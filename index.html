@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZZA MARK - Crafted Beyond Ordinary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --gold-light: #e5c158;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --white: #ffffff;
+            --silver: #e8e8e8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ============ ANIMATIONS ============ */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(212, 175, 55, 0.9); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.9); }
+        }
+
+        @keyframes smoke {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.8);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.2);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-logo {
+            font-size: 6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2.5s ease-in-out infinite, slideDown 1s ease-out;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            margin-bottom: 1rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            color: var(--silver);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            animation: slideUp 1.2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: rgba(212, 175, 55, 0.7);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            animation: slideUp 1.4s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            margin: 0 15px;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 1.6s ease-out;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+            transform: translateY(-3px);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button.primary {
+            background: var(--gold);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--gold);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        /* ============ PARTICLES ============ */
+        .particle {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        /* ============ SECTION ============ */
+        section {
+            position: relative;
+            padding: 100px 0;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* ============ STORY SECTION ============ */
+        .story {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            position: relative;
+        }
+
+        .story::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .story-text h2 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--silver);
+        }
+
+        .story-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .story-highlight {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .story-image {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ============ MENU SECTION ============ */
+        .menu {
+            background: var(--black);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 4rem;
+        }
+
+        .menu-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            transition: all 0.5s;
+        }
+
+        .menu-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+
+        .menu-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .menu-card-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .menu-card-description {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .menu-card-price {
+            font-size: 2rem;
+            color: var(--gold-light);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        /* ============ DEALS SECTION ============ */
+        .deals {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 4rem;
+        }
+
+        .deal-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(15px);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .deal-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .deal-card:hover::after {
+            left: 100%;
+        }
+
+        .deal-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .deal-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .deal-description {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 1.5rem;
+        }
+
+        .deal-action {
+            display: inline-block;
+            color: var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .deal-action::after {
+            content: '→';
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+
+        .deal-card:hover .deal-action::after {
+            transform: translateX(5px);
+        }
+
+        /* ============ EXPERIENCE SECTION ============ */
+        .experience {
+            background: var(--black);
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin-top: 4rem;
+        }
+
+        .experience-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .experience-image {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .experience-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .experience-item:hover .experience-image img {
+            transform: scale(1.1);
+        }
+
+        .experience-label {
+            font-size: 0.85rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-title {
+            font-size: 1.6rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* ============ REVIEWS SECTION ============ */
+        .reviews {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+
+        .reviews-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .review-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.03);
+            transform: translateX(10px);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .review-title {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ============ LOCATION SECTION ============ */
+        .location {
+            background: var(--black);
+        }
+
+        .location-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .location-info h3 {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-details {
+            margin-bottom: 2rem;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .location-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            margin-right: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .location-map {
+            position: relative;
+            height: 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ============ SERVICES SECTION ============ */
+        .services {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 100px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-section a,
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ============ WHATSAPP BUTTON ============ */
+        .whatsapp-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-icon {
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* ============ CHATBOT ============ */
+        .chatbot-button {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+            animation: float 3s ease-in-out infinite;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.6);
+        }
+
+        .chatbot-icon {
+            font-size: 1.8rem;
+            color: var(--black);
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero-logo {
+                font-size: 3.5rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 0.9rem;
+                margin: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-logo">PIZZA MARK</h1>
+            <p class="hero-subtitle">Crafted Beyond Ordinary</p>
+            <p class="hero-tagline">Where Every Slice Tells a Story</p>
+            <div>
+                <button class="cta-button primary">Explore Menu</button>
+                <button class="cta-button">Order Now</button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- STORY SECTION -->
+    <section class="story">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>The Art of Perfection</h2>
+                    <p>Since our inception, we've been obsessed with one thing: <span class="story-highlight">creating the perfect pizza experience</span>.</p>
+                    <p>Every ingredient is sourced from premium suppliers. Every dough is hand-stretched by master chefs. Every pizza is baked in our signature wood-fired oven at the precise temperature.</p>
+                    <p>We don't just make pizza. We craft <span class="story-highlight">edible art</span>.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1565521409098-eac37a46b5b1?w=600&h=500&fit=crop" alt="Premium Pizza">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu">
+        <div class="container">
+            <h2 class="section-title">Signature Collection</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="menu-card-content">
+                        <div class="menu-card-name">CLASSICO</div>
+                        <p class="menu-card-description">San Marzano tomato, buffalo mozzarella, fresh basil, extra virgin olive oil</p>
+                        <div class="menu-card-price">PKR 2,499</div>
+                        <button class="cta-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-content">
+                        <div class="menu-card-name">MARK'S SPECIAL</div>
+                        <p class="menu-card-description">Wagyu beef, caramelized onions, truffle oil, aged parmesan, arugula</p>
+                        <div class="menu-card-price">PKR 3,999</div>
+                        <button class="cta-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-content">
+                        <div class="menu-card-name">ROYAL SEAFOOD</div>
+                        <p class="menu-card-description">King prawns, scallops, calamari, lemon butter, fresh herbs</p>
+                        <div class="menu-card-price">PKR 4,499</div>
+                        <button class="cta-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-content">
+                        <div class="menu-card-name">TRUFFLE HEAVEN</div>
+                        <p class="menu-card-description">Black truffle, wild mushrooms, cream, fontina, white truffle oil</p>
+                        <div class="menu-card-price">PKR 4,999</div>
+                        <button class="cta-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-content">
+                        <div class="menu-card-name">PROSCIUTTO ELITE</div>
+                        <p class="menu-card-description">Prosciutto di Parma, burrata, fig jam, balsamic reduction</p>
+                        <div class="menu-card-price">PKR 3,799</div>
+                        <button class="cta-button">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-card-content">
+                        <div class="menu-card-name">SPICY INFERNO</div>
+                        <p class="menu-card-description">Calabrian chili, ghost pepper oil, hot honey, mozzarella, basilico</p>
+                        <div class="menu-card-price">PKR 2,899</div>
+                        <button class="cta-button">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEALS SECTION -->
+    <section class="deals">
+        <div class="container">
+            <h2 class="section-title">Limited Offers</h2>
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <span class="deal-badge">50% OFF</span>
+                    <h3 class="deal-title">Early Bird Special</h3>
+                    <p class="deal-description">5 PM - 7 PM | Any pizza at half price</p>
+                    <a href="#" class="deal-action">Claim Offer</a>
+                </div>
+
+                <div class="deal-card">
+                    <span class="deal-badge">BUY 2 GET 1</span>
+                    <h3 class="deal-title">Triple Crown</h3>
+                    <p class="deal-description">Buy any 2 pizzas, get the 3rd free</p>
+                    <a href="#" class="deal-action">Claim Offer</a>
+                </div>
+
+                <div class="deal-card">
+                    <span class="deal-badge">30% OFF</span>
+                    <h3 class="deal-title">Family Bundle</h3>
+                    <p class="deal-description">4 Large + Sides + Drinks</p>
+                    <a href="#" class="deal-action">Claim Offer</a>
+                </div>
+
+                <div class="deal-card">
+                    <span class="deal-badge">FREE DELIVERY</span>
+                    <h3 class="deal-title">Express Order</h3>
+                    <p class="deal-description">Orders above PKR 3,000 | Code: PIZZA30</p>
+                    <a href="#" class="deal-action">Claim Offer</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience">
+        <div class="container">
+            <h2 class="section-title">Craftsmanship in Motion</h2>
+            <div class="experience-grid">
+                <div class="experience-item">
+                    <div class="experience-image">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e3?w=600&h=400&fit=crop" alt="Hand-stretched dough">
+                    </div>
+                    <p class="experience-label">The Foundation</p>
+                    <h3 class="experience-title">Hand-Stretched Dough</h3>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-image">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561631?w=600&h=400&fit=crop" alt="Premium cheese">
+                    </div>
+                    <p class="experience-label">The Luxury</p>
+                    <h3 class="experience-title">Melting Perfection</h3>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-image">
+                        <img src="https://images.unsplash.com/photo-1509689915551-18c9913d5d6c?w=600&h=400&fit=crop" alt="Wood-fired oven">
+                    </div>
+                    <p class="experience-label">The Magic</p>
+                    <h3 class="experience-title">Fire & Precision</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">How to Experience</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🍴</div>
+                    <h3 class="service-name">Dine In</h3>
+                    <p class="service-description">Experience luxury dining in our premium ambiance</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🛵</div>
+                    <h3 class="service-name">Home Delivery</h3>
+                    <p class="service-description">Fresh pizzas delivered to your door in 45 mins</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3 class="service-name">Takeaway</h3>
+                    <p class="service-description">Quick pickup with premium packaging</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">💬</div>
+                    <h3 class="service-name">WhatsApp Order</h3>
+                    <p class="service-description">Order directly via WhatsApp</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3 class="service-name">AI Assistant</h3>
+                    <p class="service-description">Smart recommendations & instant support</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3 class="service-name">Custom Orders</h3>
+                    <p class="service-description">Create your perfect pizza</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews">
+        <div class="container">
+            <h2 class="section-title">What Connoisseurs Say</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The most exquisite pizza experience in Karachi. The quality, the presentation, the taste – everything is perfection."</p>
+                    <div>
+                        <div class="review-author">Ahmed Khan</div>
+                        <div class="review-title">Food Critic & Influencer</div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Finally, a pizza place that understands luxury. Every detail matters here. Worth every penny."</p>
+                    <div>
+                        <div class="review-author">Fatima Ahmed</div>
+                        <div class="review-title">CEO, Tech Startup</div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"PIZZA MARK has set a new standard. This is not just food, it's an experience. Absolutely phenomenal."</p>
+                    <div>
+                        <div class="review-author">Hassan Ali</div>
+                        <div class="review-title">Hospitality Expert</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION SECTION -->
+    <section class="location">
+        <div class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="location-content">
+                <div class="location-info">
+                    <h3>Find Your Way to Luxury</h3>
+                    
+                    <div class="location-details">
+                        <div class="location-detail">
+                            <div class="location-icon">📍</div>
+                            <div>
+                                <strong>Address</strong><br>
+                                Near Metro, Block 11,<br>
+                                Gulshan-e-Iqbal, Karachi,<br>
+                                75300, Pakistan
+                            </div>
+                        </div>
+
+                        <div class="location-detail">
+                            <div class="location-icon">⏰</div>
+                            <div>
+                                <strong>Hours</strong><br>
+                                Daily: 5:00 PM – 4:00 AM<br>
+                                All Days Open
+                            </div>
+                        </div>
+
+                        <div class="location-detail">
+                            <div class="location-icon">📞</div>
+                            <div>
+                                <strong>Contact</strong><br>
+                                Call: <a href="tel:03025577000" style="color: var(--gold);">0302-5577000</a><br>
+                                WhatsApp: +923025577000
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.1502889254277!2d67.2570!3d24.8948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f5d5f5f5f5d%3A0x5f5f5f5f5f5f5f5f!2sGulshan-e-Iqbal%2C%20Karachi!5e0!3m2!1sen!2s!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>PIZZA MARK</h4>
+                    <p>Crafted Beyond Ordinary</p>
+                    <p style="margin-top: 1.5rem; color: rgba(255, 255, 255, 0.5); font-size: 0.9rem;">Experience the intersection of culinary art and luxury dining.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#menu">Menu</a>
+                    <a href="#deals">Deals</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#location">Location</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="#">Dine In</a>
+                    <a href="#">Delivery</a>
+                    <a href="#">Takeaway</a>
+                    <a href="#">Catering</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="footer-social">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 PIZZA MARK. All rights reserved. | Crafted Beyond Ordinary</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <div class="whatsapp-button" onclick="openWhatsApp()">
+        <span class="whatsapp-icon">💬</span>
+    </div>
+
+    <!-- CHATBOT BUTTON -->
+    <div class="chatbot-button" onclick="toggleChatbot()">
+        <span class="chatbot-icon">🤖</span>
+    </div>
+
+    <script>
+        // Smooth scroll to sections
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // WhatsApp integration
+        function openWhatsApp() {
+            const phoneNumber = '+923025577000';
+            const message = 'Hi PIZZA MARK! I\'d like to place an order.';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Chatbot toggle
+        function toggleChatbot() {
+            alert('🤖 AI Assistant Coming Soon!\n\nOur intelligent chatbot will help you:\n- Get pizza recommendations\n- Check available deals\n- Place orders\n- Track delivery\n\nStay tuned!');
+        }
+
+        // Button click effects
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                if (this.textContent.includes('Add to Cart')) {
+                    alert('✨ Pizza added to cart!\n\nContinue shopping or proceed to checkout.');
+                } else if (this.textContent.includes('Explore Menu')) {
+                    document.querySelector('.menu').scrollIntoView({ behavior: 'smooth' });
+                } else if (this.textContent.includes('Order Now')) {
+                    openWhatsApp();
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideUp 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.menu-card, .deal-card, .experience-item, .service-card, .review-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', function() {
+            const scrollPos = window.scrollY;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.backgroundPosition = '0% ' + (scrollPos * 0.5) + 'px';
+            }
+        });
+
+        // Console message
+        console.log('%c🍕 Welcome to PIZZA MARK', 'font-size: 24px; color: #d4af37; font-weight: bold;');
+        console.log('%cCrafted Beyond Ordinary', 'font-size: 16px; color: #e5c158; font-weight: bold;');
+        console.log('%cFor orders: +923025577000', 'font-size: 14px; color: #25D366;');
+    </script>
+</body>
+</html>
